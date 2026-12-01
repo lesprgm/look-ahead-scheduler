@@ -6,6 +6,7 @@ from typing import Callable
 class Mode(str, Enum):
     FIFO = "fifo"
     PREDICTIVE = "predictive"
+    ADAPTIVE = "adaptive"
     MLFQ = "mlfq"
 
 
@@ -15,3 +16,4 @@ class Task:
     type: str
     dependencies: tuple[int, ...]
     run: Callable[[], None]
+    

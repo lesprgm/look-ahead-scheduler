@@ -1,6 +1,6 @@
 from dataclasses import dataclass
 from enum import Enum
-from typing import Callable
+from typing import Callable, Optional
 
 
 class Mode(str, Enum):
@@ -16,4 +16,5 @@ class Task:
     type: str
     dependencies: tuple[int, ...]
     run: Callable[[], None]
-    
+    # Run one bounded step and return True once the job is complete.
+    step: Optional[Callable[[], bool]] = None

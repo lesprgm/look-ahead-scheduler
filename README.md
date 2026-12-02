@@ -1,5 +1,19 @@
 # look-ahead-scheduler
 
+## Running the benchmark
+
+Run `python3 benchmark.py` from the repository root.
+
+The script prints one table for **Merging branches** and one for
+**Chain with independent jobs**. Adaptive and Multilevel Feedback Queue (MLFQ)
+use the same 24 jobs and four workers in each case.
+
+Each policy runs ten times per case. The tables report median batch time and
+Adaptive's mean prediction error for the eight runs after two warmups.
+
+The script saves `benchmark-results.png` if Matplotlib is installed. Install it
+with `python3 -m pip install matplotlib`.
+
 ## Connecting the executor
 
 - Start each benchmark round with a new `Graph(make_workload())` and use
